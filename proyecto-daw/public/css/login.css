@@ -1,0 +1,114 @@
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: 90px;
+    box-sizing: border-box;
+}
+
+form {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+form h1 {
+    font-size: 1.8rem;
+    color: #390099;
+    margin-bottom: 25px;
+}
+
+form h2 {
+    font-size: 1rem;
+    color: red;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    font-size: 1rem;
+    color: #999;
+    pointer-events: none;
+    transition: 0.2s ease all;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 14px 16px;
+    margin: 10px 0;
+    border: 2px solid #ccc;
+    border-radius: 30px;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.3s ease;
+    box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #FF5400;
+}
+
+input[type="text"]:focus ~ label,
+input[type="password"]:focus ~ label,
+input[type="text"]:not(:placeholder-shown) ~ label,
+input[type="password"]:not(:placeholder-shown) ~ label {
+    top: -10px;
+    left: 12px;
+    font-size: 0.75rem;
+    color: #FF5400;
+    background-color: white;
+    padding: 0 4px;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #FF5400, #FFD500);
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(255, 84, 0, 0.3);
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(90deg, #FF0054, #9E0059);
+    box-shadow: 0 6px 16px rgba(255, 0, 84, 0.3);
+    transform: translateY(-2px);
+}
+
+.create-account {
+    display: block;
+    margin-top: 20px;
+    font-size: 1rem;
+    color: #390099;
+    text-decoration: none;
+    background: linear-gradient(90deg, #FF5400, #FFD500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: all 0.3s ease;
+}

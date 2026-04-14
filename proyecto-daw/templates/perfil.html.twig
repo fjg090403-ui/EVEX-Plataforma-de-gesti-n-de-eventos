@@ -1,0 +1,83 @@
+{% block title %}Perfil de Usuario{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/perfil.css') }}">
+{% endblock %}
+
+{% block body %}
+    {% include 'layout/header.html.twig' %}
+
+    <div class="perfil-container">
+        <h1>Bienvenido, {{ user.usuario }}</h1>
+
+        <div class="perfil-card">
+            <div class="perfil-info">
+                <p><strong>Nombre de usuario:</strong> {{ user.usuario }}</p>
+                <p><strong>Correo electrónico:</strong> {{ user.correoElectronico }}</p>
+                <p><strong>Fecha de nacimiento:</strong> {{ user.fechaNacimiento|date('d/m/Y') }}</p>
+                <p><strong>DNI:</strong> {{ user.dni }}</p>
+                <p><strong>Rol:</strong>
+                    {% if 'ROLE_SUPERADMIN' in user.roles %}
+                        Superadministrador
+                    {% elseif 'ROLE_ADMIN' in user.roles %}
+                        Administrador
+                    {% else %}
+                        Usuario
+                    {% endif %}
+                </p>
+                <p><strong>Eventos inscritos:</strong> {{ user.eventos|length }}</p>
+            </div>
+        </div>
+
+        {% if user.eventos|length > 0 %}
+            <div class="perfil-eventos">
+                <h2>Eventos inscritos</h2>
+                <ul>
+                    {% for evento in user.eventos %}
+                        <li>
+                            <strong>{{ evento.nombre }}</strong> - {{ evento.fecha|date('d/m/Y') }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% else %}
+            <p>No estás inscrito en ningún evento.</p>
+        {% endif %}
+
+        {% if 'ROLE_ADMIN' in user.roles %}
+            <div class="perfil-notificaciones">
+                <h2>Últimas notificaciones</h2>
+                {% if notificaciones|length > 0 %}
+                    <ul>
+                    {% for notificacion in notificaciones|slice(0, 5) %}
+                        <li>
+                            {{ notificacion.contenido }} - {{ notificacion.fecha|date('d/m/Y H:i') }}
+                            <form method="post" action="{{ path('marcar_notificacion_leida', {'id': notificacion.id}) }}" style="display:inline">
+                                <button type="submit" title="Marcar como leída" style="background:none; border:none; cursor:pointer; color:red;">
+                                    &#10006;
+                                </button>
+                            </form>
+                        </li>
+                    {% endfor %}
+                </ul>
+
+                    <div class="paginacion">
+                        {{ knp_pagination_render(notificaciones) }}
+                    </div>
+                {% else %}
+                    <p>No tienes notificaciones recientes.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+
+        <div class="perfil-actions">
+            <a href="{{ path('perfil_editar') }}" class="btn btn-secondary">Editar perfil</a>
+            <a href="{{ path('perfil_cambiar_password') }}" class="btn btn-danger">Cambiar contraseña</a>
+            <a href="{{ path('mis_eventos') }}" class="btn btn-secondary">Ver eventos</a>
+            <a href="{{ path('app_logout') }}" class="btn btn-danger">Cerrar sesión</a>
+        </div>
+    </div>
+
+    {% include 'layout/footer.html.twig' %}
+{% endblock %}

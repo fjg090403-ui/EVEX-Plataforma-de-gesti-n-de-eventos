@@ -1,0 +1,197 @@
+    /* Estilo general del body */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5f7fa;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Contenedor del perfil */
+.perfil-container {
+    max-width: 900px;
+    margin: 90px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(to bottom, #ffffff, #f3f3f3);
+}
+
+/* Título principal */
+h1 {
+    text-align: center;
+    color: #390099;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+/* Estilo de la tarjeta que contiene la información */
+.perfil-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+/* Estilo de la caja de información */
+.perfil-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Información dentro de cada caja */
+.perfil-info p {
+    font-size: 1rem;
+    color: #4a5568;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+/* Estilo para los campos con los títulos */
+.perfil-info strong {
+    color: #390099;
+    font-weight: 600;
+}
+
+/* Fondo de la cabecera y el borde del perfil */
+.perfil-info p strong {
+    background-color: #f3f3f3;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+
+/* Detalles de la cabecera del perfil */
+.perfil-info p:hover {
+    background-color: #f9f9f9;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Sección de eventos inscritos */
+.perfil-eventos {
+    margin-top: 30px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.perfil-eventos h2 {
+    color: #390099;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.perfil-eventos ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.perfil-eventos li {
+    padding: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #333;
+}
+
+/* Sección de notificaciones */
+.perfil-notificaciones {
+    margin-top: 30px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.perfil-notificaciones h2 {
+    color: #390099;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.perfil-notificaciones ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.perfil-notificaciones li {
+    padding: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.95rem;
+}
+
+/* Botones de acciones */
+.perfil-actions {
+    margin-top: 40px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.perfil-actions a {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    color: white;
+    transition: background-color 0.3s ease;
+}
+
+.perfil-actions .btn-primary {
+    background-color: #F2542D;
+}
+
+.perfil-actions .btn-secondary {
+    background-color: #F2542D;
+}
+
+.perfil-actions .btn-danger {
+    background-color: #F2542D;
+}
+
+.perfil-actions a:hover {
+    opacity: 0.9;
+}
+
+.footer-content {
+
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .perfil-info {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .perfil-card {
+        padding: 20px;
+    }
+
+    .btn {
+        width: 90%;
+    }
+
+    .perfil-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .perfil-container{
+        width: auto;
+        margin-top: 240px;
+    }
+}

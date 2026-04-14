@@ -1,0 +1,126 @@
+{% block title %}Editar Evento - EVEX{% endblock %}
+
+{% block body %}
+    {% include 'layout/header.html.twig' %}
+
+    <style>
+        /* Estilo general de la página */
+        .admin-panel {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            margin-top: 120px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #2b2d42;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #FF5400, #FFD500);
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        button {
+            background-color: #38A3A5; /* Color principal */
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        button:hover {
+            background-color: #225777; /* Hover darker color */
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            background-color: #FFD500;
+            transform: translateY(2px);
+        }
+
+        /* Estilo de los formularios */
+        form {
+            display: grid;
+            gap: 20px;
+        }
+
+        form label {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        form .form-row {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input, select, textarea {
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            width: 100%;
+            box-sizing: border-box;
+            background-color: #f9f9f9;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #38A3A5; /* Focus color */
+            outline: none;
+            background-color: #fff;
+        }
+
+        /* Estilos adicionales para el botón de guardar */
+        form button[type="submit"] {
+            background: rgba(255, 140, 0, 0.78);
+            margin-top: 20px;
+            align-self: center;
+        }
+
+        /* Estilo para campos de error */
+        .form-error {
+            color: red;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px){
+            .admin-panel {
+                margin-top: 200px;
+            }
+        }
+
+    </style>
+
+    <div class="admin-panel">
+        {{ form_start(form) }}
+        {{ form_row(form.nombre) }}
+        {{ form_row(form.descripcion) }}
+        {{ form_row(form.aforo) }}
+        {{ form_row(form.fecha) }}
+        {{ form_row(form.ciudad) }}
+        {{ form_row(form.localidad) }}
+        {{ form_row(form.introduccion) }}
+        {{ form_row(form.categoria) }}
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

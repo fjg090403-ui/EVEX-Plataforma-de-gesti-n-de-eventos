@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Asistentes</title>
+    <style>
+        body { font-family: 'Poppins', sans-serif; font-size: 14px; color: #333; }
+        h1 { text-align: center; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #999; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+<h1>Asistentes - {{ evento.nombre }}</h1>
+<table>
+    <thead>
+    <tr>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>DNI</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for usuario in usuarios %}
+        <tr>
+            <td>{{ usuario.usuario }}</td>
+            <td>{{ usuario.correoElectronico }}</td>
+            <td>{{ usuario.DNI }}</td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="3">No hay asistentes registrados</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>

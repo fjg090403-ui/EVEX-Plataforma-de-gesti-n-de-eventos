@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>{% block title %}EVEX - Eventos Extraordinarios{% endblock %}</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/header.css') }}">
+</head>
+<body>
+<header class="header">
+    <div class="logo">
+        <a href="{{ path('app_categorias') }}"><h1>EVEX</h1></a>
+    </div>
+
+    <!-- Botón hamburguesa -->
+    <div class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <!-- Menú de navegación -->
+    <div class="menu" id="navMenu">
+        <ul>
+            <li><a href="{{ path('app_categorias') }}">Inicio</a></li>
+            <li><a href="{{ path('mis_eventos') }}">Mis Eventos</a></li>
+            {% if is_granted('ROLE_ADMIN') %}
+                <li><a href="{{ path('admin_dashboard') }}">Administración</a></li>
+            {% endif %}
+        </ul>
+    </div>
+
+    <div class="user-info">
+        {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+            <div class="user-profile">
+                <a href="{{ path('perfil_usuario') }}" class="user-name">
+                    {{ app.user.usuario }}
+                </a>
+                <a href="{{ path('app_logout') }}" class="logout-button">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </a>
+            </div>
+        {% else %}
+            <a href="{{ path('app_login') }}" class="login-button">
+                <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+            </a>
+        {% endif %}
+    </div>
+</header>
+
+<!-- JS para controlar el menú hamburguesa -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', function () {
+            navMenu.classList.toggle('menu-active');
+        });
+    });
+</script>
+</body>
+</html>

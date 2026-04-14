@@ -1,0 +1,13 @@
+{# templates/admin_usuarios_editar.html.twig #}
+<head>
+    <link rel="stylesheet" href="{{ asset('css/registro.css') }}">
+</head>
+
+{% block body %}
+    {% include 'layout/header.html.twig' %}
+    {{ form_start(form) }}
+    <h1>Editar Usuario</h1>
+    {{ form_widget(form) }}
+    <button type="submit">Guardar</button>
+    {{ form_end(form) }}
+{% endblock %}

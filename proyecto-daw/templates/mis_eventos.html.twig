@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mis Eventos - EVEX{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/mis_eventos.css') }}">
+</head>
+<body>
+{% include 'layout/header.html.twig' %}
+
+<main>
+    <div class="event-list">
+
+        {% if eventos is not empty %}
+            {% for evento in eventos %}
+                <div class="event-card">
+                    <div class="event-card-header">
+                        {{ evento.nombre }}
+                    </div>
+                    <div class="event-card-body">
+                        <p><strong>Fecha:</strong> {{ evento.fecha|date('d M Y') }}</p>
+                        <p><strong>Lugar:</strong> {{ evento.localidad }}, {{ evento.ciudad }}</p>
+                        <p><strong>Categoría:</strong> {{ evento.categoria }}</p>
+                    </div>
+                    <div class="event-card-footer">
+                        <a href="{{ path('evento_detalle', { id: evento.id }) }}" class="btn btn-primary">Ver detalles</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No estás inscrito en ningún evento.</p>
+        {% endif %}
+    </div>
+</main>
+
+{% include 'layout/footer.html.twig' %}
+
+</body>
+</html>

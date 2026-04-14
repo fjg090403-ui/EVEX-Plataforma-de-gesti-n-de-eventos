@@ -1,0 +1,31 @@
+<footer class="footer">
+    <div class="footer-content">
+        <p>&copy; {{ "now"|date("Y") }} EVEX - Todos los derechos reservados</p>
+    </div>
+</footer>
+
+<style>
+    .footer {
+        background: linear-gradient(90deg, #FF0054, #FF5400);
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        font-size: 1rem;
+        font-weight: 500;
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+        flex: 2;
+
+    }
+
+    .footer-content p {
+        margin: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .footer {
+            font-size: 0.9rem;
+            padding: 10px 0;
+        }
+    }
+</style>

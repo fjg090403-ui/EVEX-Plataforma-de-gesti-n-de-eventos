@@ -1,0 +1,186 @@
+{# templates/admin_usuarios.html.twig #}
+
+{% block stylesheets %}
+    <style>
+        /* Estilo general para todo el cuerpo */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            box-sizing: border-box;
+            padding: 80px 0 0;
+        }
+
+        .btn-crear-evento {
+            display: inline-block;
+            padding: 10px 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            background-color: #FF5400;  /* Usando el color principal de tu paleta */
+            border: none;
+            border-radius: 30px;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-crear-evento:hover {
+            background-color: #FFD500;  /* Color más claro al pasar el mouse */
+            transform: translateY(-2px);  /* Efecto de elevación al pasar el mouse */
+        }
+
+        .btn-crear-evento:focus {
+            outline: none;  /* Quita el contorno del foco */
+            box-shadow: 0 0 0 3px rgba(255, 84, 0, 0.5);  /* Sombra de enfoque */
+        }
+
+        .btn-crear-evento:active {
+            background-color: #D00000;  /* Cambia el color al hacer clic */
+            transform: translateY(2px);  /* Efecto de "presionar" el botón */
+        }
+
+        /* Estilo para el panel de administración */
+        .admin-panel {
+            width: 100%;  /* Ocupa todo el ancho disponible */
+            margin-bottom: 60px;
+            border-radius: 16px;
+            text-align: center;
+            box-sizing: border-box;
+            margin-top: 120px;
+            padding-left: 20px; /* Muy poco margen a la izquierda */
+            padding-right: 20px; /* Muy poco margen a la derecha */
+        }
+
+        .admin-panel h1 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: #2b2d42;
+            position: relative;
+        }
+
+        .admin-panel h1::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #FF5400, #FFD500);
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Estilo para la tabla de eventos */
+        .events-table {
+            width: 100%;  /* Hace que la tabla ocupe todo el ancho */
+            border-collapse: collapse;
+            margin-top: 30px;
+            background-color: #fff;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+
+        }
+
+        .events-table th, .events-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .events-table th {
+            background-color: #FF5400;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .events-table th:last-child {
+            text-align: center;
+        }
+
+        .events-table td {
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .events-table tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .events-table td.actions {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .edit-icon {
+            color: #FF5400;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .edit-icon:hover {
+            color: #FFD500;
+        }
+
+        @media (max-width: 768px) {
+            /* Adaptación de la tabla en pantallas pequeñas */
+            .events-table {
+                font-size: 0.9rem;
+            }
+
+            .events-table th, .events-table td {
+                padding: 12px;
+            }
+
+            .events-table td.actions {
+                display: block;
+                text-align: center;
+            }
+
+            .events-table td.actions a {
+                margin: 5px;
+            }
+
+            .admin-panel {
+                margin-top: 210px;
+                max-width: 100%;
+                overflow-x: scroll;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    {% include 'layout/header.html.twig' %}
+    <div class="admin-panel">
+        <h1>Usuarios</h1>
+        <a href="{{ path('admin_usuarios_crear') }}" class="btn-crear-evento">Crear Usuario</a>
+        <table class="events-table">
+            <thead>
+            <tr>
+                <th>Usuario</th>
+                <th>Correo Electrónico</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for usuario in usuarios %}
+                <tr>
+                    <td>{{ usuario.usuario }}</td>
+                    <td>{{ usuario.correoElectronico }}</td>
+                    <td class="actions">
+                        <a href="{{ path('admin_usuarios_editar', {'id': usuario.id}) }}" class="edit-icon">Editar</a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

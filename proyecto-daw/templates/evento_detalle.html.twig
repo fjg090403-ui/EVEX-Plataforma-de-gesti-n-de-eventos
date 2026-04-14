@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ evento.nombre }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/detalle.css') }}">
+</head>
+<body>
+{% include 'layout/header.html.twig' %}
+
+<main>
+    <div class="event-content">
+        <h2>{{ evento.nombre }}</h2>
+        <div class="event-date">{{ evento.fecha|date('d M Y') }}</div>
+
+        <div class="event-info-grid">
+            <div class="info-item">
+                <strong>Lugar:</strong> {{ evento.localidad }}, {{ evento.ciudad }}
+            </div>
+            <div class="info-item">
+                <strong>Categoría:</strong> {{ evento.categoria }}
+            </div>
+        </div>
+
+        <div class="event-description">
+            <p>{{ evento.descripcion }}</p>
+        </div>
+
+        <div class="action-buttons">
+            {% if app.user %}
+                {% set hoy = "now"|date('Y-m-d') %}
+                {% set fechaEvento = evento.fecha|date('Y-m-d') %}
+
+                {% if fechaEvento >= hoy %}
+                    {% if evento.usuarios.contains(app.user) %}
+                        <p class="plazas-restantes">Plazas restantes: {{ evento.aforoRestante }}</p>
+                        <a href="{{ path('evento_desiscribirse', {id: evento.id}) }}" class="btn btn-secondary">Desinscribirse</a>
+                    {% elseif evento.aforoRestante == 0 %}
+                        <span class="btn btn-disabled">Aforo completo</span>
+                    {% else %}
+                        <p class="plazas-restantes">Plazas restantes: {{ evento.aforoRestante }}</p>
+                        <a href="{{ path('evento_inscribirse', {id: evento.id}) }}" class="btn btn-primary">Inscribirse</a>
+                    {% endif %}
+                {% else %}
+                    <span class="btn btn-disabled">Evento finalizado</span>
+                {% endif %}
+            {% else %}
+                <a href="{{ path('app_login') }}" class="btn btn-primary">Inicia sesión para inscribirte</a>
+            {% endif %}
+        </div>
+
+
+
+
+    </div>
+
+    <div class="event-sidebar">
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <div class="calendar-month">{{ evento.fecha|date('F Y') }}</div>
+            </div>
+
+            <div class="calendar-weekdays">
+                <div>L</div>
+                <div>M</div>
+                <div>X</div>
+                <div>J</div>
+                <div>V</div>
+                <div>S</div>
+                <div>D</div>
+            </div>
+
+            <div class="calendar-days">
+                {% set eventDay = evento.fecha|date('j') %}
+                {% set firstDay = evento.fecha|date('N') %}
+                {% set daysInMonth = evento.fecha|date('t') %}
+
+                {# Días vacíos para alinear el primer día #}
+                {% for i in 1..(firstDay - 1) %}
+                    <div class="calendar-day empty"></div>
+                {% endfor %}
+
+                {# Días del mes #}
+                {% for day in 1..daysInMonth %}
+                    <div class="calendar-day {% if day == eventDay %}event-day{% elseif day == 'now'|date('j') and evento.fecha|date('m Y') == 'now'|date('m Y') %}current-day{% endif %}">
+                        {{ day }}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</main>
+{% include 'layout/footer.html.twig' %}
+</body>
+</html>

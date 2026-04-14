@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Eventos - {{ categoria.nombre }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/evento.css') }}">
+</head>
+<body>
+{% include 'layout/header.html.twig' %}
+
+<main>
+    <h2>Eventos de {{ categoria.nombre|capitalize }}</h2>
+
+    <div class="eventos-lista">
+        {% for evento in eventos %}
+            <div class="evento">
+                <a href="{{ path('evento_detalle', { 'id': evento.id }) }}">
+                    <div class="evento-header">
+                        <h3>{{ evento.nombre }}</h3>
+                        <div class="fecha">{{ evento.fecha|date('d M Y') }}</div>
+                    </div>
+                    <div class="evento-info">
+                        <div class="info-item">
+                            <strong>Lugar:</strong> {{ evento.ciudad }}, {{ evento.localidad }}
+                        </div>
+                    </div>
+                    <p>{{ evento.introduccion }}</p>
+                </a>
+            </div>
+        {% else %}
+            <div class="no-eventos">
+                <p>Actualmente no hay eventos disponibles en esta categoría</p>
+            </div>
+        {% endfor %}
+    </div>
+</main>
+{% include 'layout/footer.html.twig' %}
+</body>
+</html>

@@ -1,0 +1,174 @@
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f7fa;
+    color: #2d3748;
+}
+
+a {
+    text-decoration: none;
+}
+
+main {
+    padding-top: 100px;
+    padding-bottom: 50px;
+    min-height: 100vh;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h2 {
+    text-align: center;
+    color: #390099;
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    padding-bottom: 10px;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #390099, #9e0059, #ff0054);
+    border-radius: 2px;
+}
+
+.eventos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: 0 20px;
+}
+
+.evento {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #390099;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease-out forwards;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    z-index: 1;
+    transform-origin: center top;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.evento:nth-child(1) { animation-delay: 0.3s; }
+.evento:nth-child(2) { animation-delay: 0.6s; }
+.evento:nth-child(3) { animation-delay: 0.9s; }
+.evento:nth-child(4) { animation-delay: 1.2s; }
+.evento:nth-child(5) { animation-delay: 1.5s; }
+.evento:nth-child(6) { animation-delay: 1.8s; }
+
+.evento:hover {
+    transform: scale(1.03) translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    z-index: 2;
+    border-left-width: 6px;
+}
+
+.evento-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.evento h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #2d3748;
+}
+
+.fecha {
+    background: #ffbd00;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.evento:hover .fecha {
+    background: #ff0054;
+}
+
+.evento-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-item strong {
+    color: #390099;
+    font-weight: 500;
+}
+
+.evento p {
+    margin: 15px 0 0;
+    color: #4a5568;
+    line-height: 1.6;
+}
+
+.no-eventos {
+    text-align: center;
+    padding: 40px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    animation: fadeIn 1s ease-out forwards;
+    opacity: 0;
+}
+
+@media (max-width: 768px) {
+    main {
+        padding-top: 80px;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    .evento-header {
+
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .evento-info {
+        grid-template-columns: 1fr;
+    }
+
+    .evento:hover {
+        transform: scale(1.02) translateY(-3px);
+    }
+    .eventos-lista {
+        margin-top: 80px;
+
+    }
+}

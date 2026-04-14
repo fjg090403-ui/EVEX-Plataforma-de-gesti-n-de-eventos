@@ -1,0 +1,150 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding-top: 80px; /* Ajuste el margen superior */
+    overflow-x: hidden; /* Evita el desbordamiento horizontal */
+}
+
+.admin-panel {
+    width: 1100px;
+    height: auto;
+    margin-bottom: 50px;
+    padding: 60px 40px;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    box-sizing: border-box;
+    justify-content: center;
+    margin-top: 180px;
+    margin-right: 100px;
+    /* Asegurarse que el alto se ajusta al contenido */
+}
+
+.admin-panel h1 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #2b2d42;
+    position: relative;
+    word-wrap: break-word;
+}
+
+.admin-panel h1::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 6px;
+    background: linear-gradient(90deg, #FF5400, #FFD500);
+    margin: 12px auto 0;
+    border-radius: 2px;
+}
+
+.admin-panel ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Asegura que los elementos dentro de la lista estén centrados */
+    gap: 25px;
+    margin-bottom: 40px; /* Ajusta el margen inferior */
+}
+
+.admin-panel li a {
+    display: block;
+    padding: 18px 30px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #fff;
+    background: linear-gradient(90deg, #FF5400, #FFD500);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-align: center; /* Asegura que el texto dentro del botón esté centrado */
+    width: 100%; /* Asegura que el botón ocupe el 100% del ancho del contenedor */
+    max-width: 350px; /* Limita el tamaño máximo de los botones */
+}
+
+.admin-panel li a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(255, 84, 0, 0.3);
+}
+
+.admin-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.stat-card {
+    background: #fff7f0;
+    border-left: 8px solid #FF5400;
+    border-radius: 12px;
+    padding: 25px 35px;
+    min-width: 250px;
+    text-align: left;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.06);
+    flex: 1 1 200px; /* Hace que las tarjetas se ajusten de manera fluida */
+    max-width: 320px;
+}
+
+.stat-card h2 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.stat-card p {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #FF5400;
+}
+
+/* Medias para pantallas más grandes y asegurar el centrado */
+@media (min-width: 600px) {
+    .admin-panel ul {
+        flex-direction: row; /* Dispone los botones en fila en pantallas más grandes */
+        justify-content: center; /* Asegura que los botones estén centrados */
+        gap: 30px;
+    }
+
+    .admin-panel li a {
+        width: auto; /* Elimina el 100% de ancho en pantallas más grandes */
+    }
+
+}
+
+@media (min-width: 900px) {
+    .admin-panel ul {
+        flex-direction: row; /* Dispone los botones en fila */
+        justify-content: center;
+        gap: 30px;
+    }
+
+}
+
+@media (max-width: 900px) {
+    .admin-panel ul {
+        flex-direction: row; /* Dispone los botones en fila en pantallas más grandes */
+        justify-content: center; /* Asegura que los botones estén centrados */
+        gap: 30px;
+    }
+
+    .admin-panel li a {
+        width: auto; /* Elimina el 100% de ancho en pantallas más grandes */
+    }
+    .admin-panel {
+        margin-top: 300px;
+    }
+
+}

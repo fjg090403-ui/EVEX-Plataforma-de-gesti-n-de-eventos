@@ -1,0 +1,33 @@
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+{% endblock %}
+
+{% block title %}Administración - EVEX{% endblock %}
+
+{% block body %}
+    {% include 'layout/header.html.twig' %}
+
+    <div class="admin-panel">
+        <h1>Panel de Administración</h1>
+        <p>Bienvenido, <strong>{{ app.user.username }}</strong>. Aquí puedes gestionar los eventos y usuarios de la plataforma.</p>
+
+        <div class="admin-stats">
+            <div class="stat-card">
+                <h2>Eventos activos</h2>
+                <p>{{ total_eventos }}</p>
+            </div>
+            <div class="stat-card">
+                <h2>Usuarios registrados</h2>
+                <p>{{ total_usuarios }}</p>
+            </div>
+        </div>
+
+        <ul style="margin-top: 40px;">
+            <li><a href="{{ path('admin_eventos') }}">Administrar Eventos</a></li>
+            {% if 'ROLE_SUPERADMIN' in app.user.roles %}
+                <li><a href="{{ path('admin_usuarios') }}">Administrar Usuarios</a></li>
+            {% endif %}
+        </ul>
+    </div>
+
+{% endblock %}
